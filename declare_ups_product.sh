@@ -80,7 +80,7 @@ EOF
     esac # Which product are we writing for?
 done # Loop over qualifiers
 
-# Write the table file: ONE file, a Group per qualifier, a single Common section.
+# Write the table file: do a single file
 tableFile="table-$1.file"
 rm -f "${tableFile}"
 
@@ -174,7 +174,7 @@ if [[ ! -f "${upsDest}" ]] ; then
     mv "${tableFile}" "${upsDest}"
 else
     # NOTE: appends a whole table (with its own File/Product header) to the
-    # existing one; kept from the original behaviour.
+    # existing one
     echo "" >> "${upsDest}"
     cat "${tableFile}" >> "${upsDest}"
     rm -f "${tableFile}"
